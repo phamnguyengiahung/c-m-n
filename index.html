@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Em Yêu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 20% 20%, #fff6c9 0, #ffe066 26%, #ffd54f 55%, #ffca28 100%);
+            color: #5a4100;
+        }
+
+        .frame {
+            width: min(720px, 92vw);
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 22px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            border: 2px solid rgba(255, 213, 79, 0.6);
+            position: relative;
+        }
+
+        .pages {
+            position: relative;
+            height: 100%;
+        }
+
+        .page {
+            padding: 32px 28px 36px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(10px) scale(0.99);
+            transition: opacity 450ms ease, transform 450ms ease;
+            min-height: 360px;
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-title {
+            font-size: clamp(28px, 6vw, 40px);
+            margin-bottom: 10px;
+            color: #b26a00;
+            letter-spacing: 0.3px;
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            color: #6d5200;
+            margin-bottom: 18px;
+        }
+
+        .note {
+            background: linear-gradient(145deg, #fff9e6, #fff3c4);
+            border: 1px dashed #f0c14b;
+            border-radius: 16px;
+            padding: 16px 18px;
+            line-height: 1.6;
+            font-size: 15px;
+            color: #5a4100;
+        }
+
+        .actions {
+            margin-top: 22px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            background: #ffb300;
+            color: #4a3300;
+            box-shadow: 0 12px 30px rgba(255, 179, 0, 0.28);
+            transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 32px rgba(255, 179, 0, 0.35);
+            filter: brightness(1.05);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+        .tiny {
+            font-size: 12px;
+            color: #806000;
+            margin-top: 14px;
+        }
+
+        .progress-dots {
+            position: absolute;
+            right: 18px;
+            top: 18px;
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #f4d063;
+            opacity: 0.5;
+            transition: opacity 250ms ease, transform 250ms ease;
+        }
+
+        .dot.active {
+            opacity: 1;
+            transform: scale(1.15);
+            background: #ffb300;
+        }
+
+        .heart {
+            display: inline-block;
+            color: #d84315;
+            font-size: 22px;
+            transform: translateY(2px);
+        }
+
+        .image-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .page-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            max-height: 300px;
+            object-fit: cover;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            max-width: 400px;
+            height: 250px;
+            margin: 20px auto;
+            background: linear-gradient(135deg, #fff9c4, #ffe082);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #ffb300;
+            color: #b26a00;
+            font-size: 14px;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="frame">
+        <div class="progress-dots">
+            <div class="dot active" data-index="0"></div>
+            <div class="dot" data-index="1"></div>
+        </div>
+        <div class="pages">
+            <section class="page active" data-index="0">
+                <h1 class="page-title">Cảm ơn em yêu</h1>
+                <p class="page-subtitle">Vì đã đến, đã ở lại, và đã làm cho mọi thứ rực rỡ hơn.</p>
+                y <div class="image-container">
+                    <!-- Thay thế đường dẫn hình ảnh của bạn vào đây -->
+                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=400&h=300&fit=crop"
+                        alt="Hình ảnh tình yêu" class="page-image"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="image-placeholder" style="display: none;">
+                        <div>
+                            <div style="font-size: 48px; margin-bottom: 10px;">💛</div>
+                            <div>Thêm hình ảnh của bạn vào đây</div>
+                            <div style="font-size: 11px; margin-top: 8px; opacity: 0.7;">Thay đổi src trong thẻ img
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="note">
+                    Mỗi khoảnh khắc bên em là một trang vàng trong cuốn nhật ký của anh.
+                    Anh trân trọng từng nụ cười, từng cái nắm tay, từng phút giây bình yên
+                    mà em mang đến. Cảm ơn em đã khiến thế giới của anh ấm áp, sáng trong
+                    và đầy hy vọng.
+                </div>
+                <div class="actions">
+                    <button class="btn" data-go="1">Chuyển trang</button>
+                </div>
+                <div class="tiny">Nhấn để xem điều nhỏ xinh tiếp theo.</div>
+            </section>
+
+            <section class="page" data-index="1">
+                <h1 class="page-title">Trang này dành riêng cho em</h1>
+                <p class="page-subtitle">Những lời thủ thỉ chỉ muốn nói với một người duy nhất.</p>
+                <div class="image-container">
+                    <!-- Thay thế đường dẫn hình ảnh của bạn vào đây -->
+                    <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=400&h=300&fit=crop"
+                        alt="Hình ảnh lãng mạn" class="page-image"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="image-placeholder" style="display: none;">
+                        <div>
+                            <div style="font-size: 48px; margin-bottom: 10px;">💕</div>
+                            <div>Thêm hình ảnh của bạn vào đây</div>
+                            <div style="font-size: 11px; margin-top: 8px; opacity: 0.7;">Thay đổi src trong thẻ img
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="note">
+                    Dù bầu trời có đổi màu, anh vẫn muốn bên em như ánh vàng dịu êm này.
+                    Cảm ơn em vì đã yêu anh theo cách dịu dàng nhất. Mong mình tiếp tục
+                    viết thêm nhiều trang nữa, đầy tiếng cười và những cái ôm thật chặt.
+                    <span class="heart">❤</span>
+                </div>
+                <div class="actions">
+                    <button class="btn" data-go="0">Quay lại trang đầu</button>
+                </div>
+                <div class="tiny">Anh ở đây, vẫn luôn đợi em.</div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        const pages = document.querySelectorAll(".page");
+        const dots = document.querySelectorAll(".dot");
+        const buttons = document.querySelectorAll(".btn[data-go]");
+
+        buttons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                const target = Number(btn.getAttribute("data-go"));
+                pages.forEach(page => page.classList.remove("active"));
+                dots.forEach(dot => dot.classList.remove("active"));
+                const nextPage = document.querySelector(`.page[data-index="${target}"]`);
+                const nextDot = document.querySelector(`.dot[data-index="${target}"]`);
+                if (nextPage) nextPage.classList.add("active");
+                if (nextDot) nextDot.classList.add("active");
+            });
+        });
+    </script>
+</body>
+
+</html>
